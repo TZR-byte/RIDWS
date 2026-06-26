@@ -1,0 +1,109 @@
+:root {
+    --renault-yellow: #ffcc00;
+    --renault-dark: #111111;
+    --white-space-padding: 1.5rem;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    color: #333333;
+    line-height: 1.6;
+}
+
+.brand-accent {
+    color: var(--renault-dark);
+    background-color: var(--renault-yellow);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.heading-line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--renault-yellow);
+    border-radius: 2px;
+}
+
+.hero-img {
+    height: 60vh;
+    object-fit: cover;
+}
+
+.bg-dark-overlay {
+    background-color: rgba(17, 17, 17, 0.75);
+}
+
+.custom-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 8px;
+}
+
+.custom-card:hover {
+    transform: scale(1.02);
+}
+
+.bg-light-yellow {
+    background-color: rgba(255, 204, 0, 0.15);
+}
+.bg-light-dark {
+    background-color: #222222;
+}
+
+.vehicle-card-wrapper {
+    position: relative;
+}
+
+.badge-akcija {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 5;
+    background-color: #dc3545;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.vehicle-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.vehicle-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.vehicle-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+@media (min-width: 992px) {
+    .sticky-filter {
+        position: sticky;
+        top: 90px;
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        font-size: 14px;
+    }
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    h1.display-4 {
+        font-size: 1.8rem !important;
+    }
+    .hero-img {
+        height: 40vh;
+    }
+    .card {
+        padding: 1rem !important;
+    }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renault autokuća HD | Servis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="sticky-top bg-white shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light container">
+            <a class="navbar-brand fw-bold text-yellow" href="index.html">
+                <span class="brand-accent">RENAULT</span> autokuća HD
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Početna</a></li>
+                    <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog vozila</a></li>
+                    <li class="nav-item"><a class="nav-link active text-dark" href="servis.html">Servis</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Cjenik usluga i narudžba na servis</h2>
+            <div class="heading-line mx-auto"></div>
+        </div>
+        <section class="mb-5 table-responsive shadow-sm rounded">
+            <table class="table table-bordered table-striped align-middle m-0">
+                <thead class="table-dark text-uppercase">
+                    <tr>
+                        <th>Kategorija usluge</th>
+                        <th>Opis zahvata</th>
+                        <th>Trajanje (okvirno)</th>
+                        <th>Cijena s PDV-om</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2" class="fw-bold bg-light">Redovni Servis</td>
+                        <td>Mali servis (Ulje, filtar ulja + pregled tekućina)</td>
+                        <td>1.5 sati</td>
+                        <td class="fw-semibold text-success">120,00 €</td>
+                    </tr>
+                    <tr>
+                        <td>Veliki servis (Izmjena remenja, vodena pumpa, svi filtri)</td>
+                        <td>4.5 sati</td>
+                        <td class="fw-semibold text-success">480,00 €</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" class="fw-bold bg-light">Dijagnostika & Elektronika</td>
+                        <td>Kompjuterska dijagnostika i očitanje grešaka</td>
+                        <td>0.5 sati</td>
+                        <td class="fw-semibold text-success">40,00 €</td>
+                    </tr>
+                    <tr>
+                        <td>Popravak elektronike i ažuriranje Renault sustava</td>
+                        <td>Po dogovoru</td>
+                        <td class="fw-semibold text-secondary">Po satnici</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold bg-light">Kočioni sustav</td>
+                        <td>Izmjena prednjih diskova i pločica (par)</td>
+                        <td>2.0 sati</td>
+                        <td class="fw-semibold text-success">190,00 €</td>
+                    </tr>
+                </tbody>
+                <tfoot class="table-light fw-bold">
+                    <tr>
+                        <td colspan="3" class="text-end text-uppercase">Napomena: Naplata rada izvan paketa iznosi:</td>
+                        <td class="text-danger">35,00 € / sat</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+        <section class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card p-4 p-md-5 border-0 shadow-sm">
+                    <h3 class="fw-bold mb-4 text-center">Obrazac za rezervaciju termina</h3>
+                    <div id="serviceAlert" class="alert d-none" role="alert"></div>
+                    <form id="serviceForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="srvName" class="form-label fw-medium">Ime i prezime *</label>
+                                <input type="text" id="srvName" class="form-control" placeholder="Npr. Ivan Horvat">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="srvContact" class="form-label fw-medium">E-mail / Broj telefona *</label>
+                                <input type="text" id="srvContact" class="form-control" placeholder="ivan@email.com ili 091...">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="srvModel" class="form-label fw-medium">Model Vašeg Renaulta</label>
+                                <select id="srvModel" class="form-select">
+                                    <optgroup label="Aktualni modeli">
+                                        <option value="Clio">Clio</option>
+                                        <option value="Captur">Captur</option>
+                                        <option value="Megane">Megane</option>
+                                        <option value="Austral">Austral</option>
+                                    </optgroup>
+                                    <optgroup label="Starija vozila">
+                                        <option value="Twingo">Twingo</option>
+                                        <option value="Scenic">Scenic / Grand Scenic</option>
+                                        <option value="Laguna">Laguna / Talisman</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="srvDate" class="form-label fw-medium">Željeni datum servisa *</label>
+                                <input type="date" id="srvDate" class="form-control">
+                            </div>
+                            <div class="col-12 my-3">
+                                <label class="form-label fw-bold d-block">Razina hitnosti zahvata *</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="srvUrgency" id="urgLow" value="Niska" checked>
+                                    <label class="form-check-input-label" for="urgLow">Niska (Redovito održavanje)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="srvUrgency" id="urgMedium" value="Srednja">
+                                    <label class="form-check-input-label" for="urgMedium">Srednja (Kvar koji ne utječe na sigurnost)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="srvUrgency" id="urgHigh" value="Visoka">
+                                    <label class="form-check-input-label" for="urgHigh">Visoka (Kvar na kočnicama/upravljaču - hitno!)</label>
+                                </div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-bold d-block">Odaberite potrebne usluge</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Mali Servis" id="chk1" checked>
+                                    <label class="form-check-label" for="chk1">Mali servis ulja i filtara</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Kompjuterska Dijagnostika" id="chk2">
+                                    <label class="form-check-label" for="chk2">Kompjuterska dijagnostika vozila</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Kočnice" id="chk3">
+                                    <label class="form-check-label" for="chk3">Provjera i zamjena kočionog sustava</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="Ostalo" id="chk4">
+                                    <label class="form-check-label" for="chk4">Ostalo(dogovor preko emaila / telefona)</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-warning w-100 py-2 fw-semibold shadow-sm text-uppercase">Pošalji zahtjev za termin</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-dark text-light py-4 border-top border-warning border-3">
+        <div class="container text-center">
+            <p class="m-0">2026 Renault autokuća HD. Projekt iz kolegija RIDWS.</p>
+            <p class="m-0">Napravio : Hrvoje Dragić</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
